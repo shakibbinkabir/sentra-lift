@@ -1,0 +1,39 @@
+SENTRA Firmware v2.0 — Required Arduino Libraries
+===================================================
+
+Install each of these through the Arduino IDE Library Manager
+(Tools → Manage Libraries…), or via `arduino-cli lib install`.
+
+Required (firmware will not compile without these):
+---------------------------------------------------
+Ethernet            by Arduino              v2.0.2 or newer   — W5500 driver
+PubSubClient        by Nick O'Leary         v2.8   or newer   — MQTT client
+ArduinoJson         by Benoît Blanchon      v6.21  or newer   — JSON parsing
+
+Built into the ESP32 core (no separate install needed):
+-------------------------------------------------------
+LittleFS            (built-in since esp32 core 2.0.0)
+Update              (built-in — OTA support)
+SPI                 (built-in)
+esp_task_wdt        (built-in — watchdog)
+
+Board package:
+--------------
+ESP32 Arduino       by Espressif Systems    v3.0.0 or newer
+Install via: File → Preferences → Additional Board URLs →
+    https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+
+arduino-cli one-shot install (if you prefer the terminal):
+----------------------------------------------------------
+    arduino-cli config init
+    arduino-cli config add board_manager.additional_urls \
+        https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+    arduino-cli core update-index
+    arduino-cli core install esp32:esp32
+    arduino-cli lib install "Ethernet"
+    arduino-cli lib install "PubSubClient"
+    arduino-cli lib install "ArduinoJson"
+
+Compile test:
+-------------
+    arduino-cli compile --fqbn esp32:esp32:esp32 SENTRA_Firmware_v2
